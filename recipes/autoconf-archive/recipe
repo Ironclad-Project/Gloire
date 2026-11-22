@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=2024.10.16
-revision=4
+version=2026.11.11
+revision=1
 tarball_url="https://ftp.gnu.org/gnu/autoconf-archive/autoconf-archive-${version}.tar.xz"
-tarball_blake2b="64554b7258c527f2e6bb115bec08e358bd4f10b940cdbe58c073fb3bdeccab78897250766e600b7e5fd79a76d633135d1caf2c7e81893bd68cab704073cac2c5"
+tarball_blake2b="5fdecec1108fdd8233850a01f9534db5a7e1eb9817d547218c6356a5756f9f9cbab20d5e937d53f231c44abbeab8d34944bcc60e45b9f60ca85b7def5d53f349"
 hostdeps="gcc pkg-config"
 deps="core-libs texinfo"
 

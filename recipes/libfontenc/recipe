@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=1.1.9
-revision=4
+version=1.1.10
+revision=1
 tarball_url="https://www.x.org/archive/individual/lib/libfontenc-${version}.tar.gz"
-tarball_blake2b="7411c3807bf273048fe341bdcb7b2fa82e1cdd396fe07520267f278bb9db4affc7948957887f748e58568de1bd583c3d72aafdc64b75a7879afb0fef6cd8de25"
+tarball_blake2b="15be2436e2a20f02335223168b265fa4bbc4ac66fd54f83c1c8f936ee5c1c2681b15d39db3d2f9d378e440e0be76312a268c48d9b86acc6b922819add3109953"
 hostdeps="gcc pkg-config"
 deps="core-libs xorg-proto zlib"
 

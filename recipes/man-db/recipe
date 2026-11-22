@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=2.13.1
-revision=4
+version=2.13.3
+revision=1
 tarball_url="https://fosszone.csd.auth.gr/nongnu/man-db/man-db-${version}.tar.xz"
-tarball_blake2b="f0f61bbd91992e2be8343459addca4bb9892ad4887756a1e58e8dccf71d30fd4bfd105739f1c730d7e73088825508566c9c29e74a59d78453055db25c7a929c6"
+tarball_blake2b="e507a49d3340c5b038d41d1ba295054f368ba88ffc63f6636f03118e0e41023570fd1328837aacf24639f773428f2572237af1f5a152276a770d057402dbebe4"
 hostdeps="gcc pkg-config"
 deps="core-libs gdbm groff less libpipeline zlib"
 conf_files="/etc/man_db.conf"

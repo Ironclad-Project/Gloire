@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=19rc1
-revision=2
+version=19.0
+revision=1
 tarball_url="https://ftp.postgresql.org/pub/source/v${version}/postgresql-${version}.tar.bz2"
-tarball_blake2b="41e04b6aae897fc74d01a71d8244c01e8deeaa307c69ff4ac7bfa56de8657b037a6ef500144a071ccb43b0dd1af27636e6e233826129dbfd053fb78b8ba6b089"
+tarball_blake2b="3dc42fdc040d45999a47155db1c9079175c538ad68b31411653152d2a9b771ef38869768e6c267ba6bf2990588cf01cc4208c8446d7c9af323579ad9a9d4e6c0"
 imagedeps="binutils"
 hostdeps="gcc pkg-config"
 deps="core-libs icu readline zlib openssl zstd libxml2 libxslt lz4 e2fsprogs"

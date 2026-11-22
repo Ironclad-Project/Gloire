@@ -1,10 +1,10 @@
 #! /bin/sh
 
 repology_id=pkgconf
-version=3.0.10
+version=3.0.11
 revision=1
 tarball_url="https://distfiles.ariadne.space/pkgconf/pkgconf-${version}.tar.xz"
-tarball_blake2b="0af6b2816326e666705301e29443c6d76a9ce7720e44a70cf08d71d540dfbe89293b3e55ff2bb3b31736d47a1a4e97cdd8c7653e49f26a81d9d8dfe15a962f2d"
+tarball_blake2b="7c98b76d4af9ab24dea2b3510d4b238987d4a3de9799c37e2b6538ffdfb560114edf86483f5485405201fa4b43c511715cb850ef49ccb4f56657edfcfe6578ed"
 hostdeps="gcc pkg-config"
 deps="core-libs"
 

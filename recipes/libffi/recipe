@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=3.8.0
-revision=4
+version=3.8.1
+revision=1
 tarball_url="https://github.com/libffi/libffi/releases/download/v${version}/libffi-${version}.tar.gz"
-tarball_blake2b="589f87f79ea637dbddd00db3e320090f17855da5b1669a42b154f1c61bcafd1e8a964738d25b424c95ba5e148565df4b7379800ba42f40149c74d749f4f4b096"
+tarball_blake2b="67a84bb411d4cdf6eb0d307c2b9e733f731f58780aa8f7d817b63605d0f8ac5e87224fffa212d6f560e38bed98a5ccc19f15fe54b74274da4f8908f55d6d4377"
 hostdeps="gcc pkg-config"
 deps="core-libs texinfo"
 

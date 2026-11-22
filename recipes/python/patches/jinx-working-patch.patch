@@ -99,16 +99,6 @@ index 1598eba..1a79950 100644
  #if defined(__linux__)
    #include <features.h>
    #include <fcntl.h>
-@@ -156,6 +160,9 @@ int _mi_prim_free(void* addr, size_t size ) {
- static int unix_madvise(void* addr, size_t size, int advice) {
-   #if defined(__sun)
-   return madvise((caddr_t)addr, size, advice);  // Solaris needs cast (issue #520)
-+  #elif defined(__ironclad__)
-+  (void)addr; (void)size; (void)advice;
-+  return 0;
-   #else
-   return madvise(addr, size, advice);
-   #endif
 diff --git python-clean/configure python-workdir/configure
 index 2cb22a7..8405ab7 100755
 --- python-clean/configure

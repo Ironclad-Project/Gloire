@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=0.26.5
-revision=4
+version=0.26.6
+revision=1
 tarball_url="https://github.com/p11-glue/p11-kit/releases/download/${version}/p11-kit-${version}.tar.xz"
-tarball_blake2b="3588e4abeca13450c8228b4e104942b459c86fa5bf07fd391b895ff99694e37a20562462fd3e5290dce79a45a16cc821da4ed86d9d4446beb1305d4638421589"
+tarball_blake2b="c9a0dfad7f205f23d157852077654e26b8a1adfed46170f0784ee4a2ce83a35f00e3af2683b44514ff869b9fa1976205e79e7b04096ee87067bd7b73ad31ba81"
 imagedeps="libtasn1-bin"
 hostdeps="gcc pkg-config"
 deps="core-libs libffi libtasn1"

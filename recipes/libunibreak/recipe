@@ -1,10 +1,10 @@
 #! /bin/sh
 
-version=8.0
+version=8.0.1
 fixed_version=$(echo ${version} | sed 's/\./_/g')
 revision=1
 tarball_url="https://github.com/adah1972/libunibreak/releases/download/libunibreak_${fixed_version}/libunibreak-${version}.tar.gz"
-tarball_blake2b="db304d19a2255e9ae0738d42dfd7c6f1ead88cd333e8afb71172309eb0e36f85879145c973eba6da9d082a1badae5a4ff9d6a95e5047e695e3dc173a380d9a2f"
+tarball_blake2b="1b795e383f463f531b98f89bb176c139bc123fd7329dde6a93cf001d6ba5ef3a3a4e2e3d30878fea0685f6d0299ca805b8854ff37b18c7c2c0ae9198c0afbf37"
 hostdeps="gcc pkg-config"
 deps="core-libs"
 

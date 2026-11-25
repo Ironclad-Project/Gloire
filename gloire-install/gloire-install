@@ -110,9 +110,10 @@ case $option_desktop in
     *) ;;
 esac
 
-# Add essential files, like the init system files, and hostname
+# Add init system files, these depend on the chosen system.
 mkdir -p "$path_newroot"/etc/epoch
-cat << 'EOF' >> "$path_newroot"/etc/epoch/epoch.conf
+case $option_desktop in
+    1) cat << 'EOF' >> "$path_newroot"/etc/epoch/epoch.conf
 # https://universe2.us/epochconfig.html
 
 Hostname=FILE /etc/hostname
@@ -187,26 +188,190 @@ ObjectID=killall5
    ObjectEnabled=true
    ObjectOptions=HALTONLY RAWDESCRIPTION
 EOF
+;;
+    2) cat << 'EOF' >> "$path_newroot"/etc/epoch/epoch.conf
+# https://universe2.us/epochconfig.html
 
+Hostname=FILE /etc/hostname
+DefaultRunlevel=graphical-multiuser
+DisableCAD=false
+EnableLogging=true
+BlankLogOnBoot=true
+
+ObjectID=mounting
+   ObjectDescription=Mounting /etc/fstab partitions
+   ObjectStartCommand=mount -a
+   ObjectStopCommand=NONE
+   ObjectStartPriority=1
+   ObjectStopPriority=0
+   ObjectEnabled=true
+   ObjectRunlevels=graphical-multiuser console-multiuser
+   ObjectOptions=RAWDESCRIPTION
+
+ObjectID=clear_tmp
+   ObjectDescription=Clearing /tmp and /run
+   ObjectStartCommand=rm -rvf /tmp/* &>/dev/null && rm -rvf /run/* &>/dev/null
+   ObjectStopCommand=NULL
+   ObjectStartPriority=2
+   ObjectStopPriority=0
+   ObjectEnabled=true
+   ObjectRunlevels=graphical-multiuser console-multiuser
+   ObjectOptions=RAWDESCRIPTION
+
+ObjectID=xbps_reconf
+   ObjectDescription=Running first boot configuration (if needed)
+   ObjectStartCommand=gloire-first-boot
+   ObjectStopCommand=NONE
+   ObjectStartPriority=3
+   ObjectStopPriority=0
+   ObjectEnabled=true
+   ObjectRunlevels=graphical-multiuser console-multiuser
+   ObjectOptions=RAWDESCRIPTION
+
+ObjectID=powerd
+   ObjectDescription=power management daemon
+   ObjectStartCommand=/usr/bin/powerd
+   ObjectStopCommand=PID
+   ObjectStartPriority=4
+   ObjectStopPriority=4
+   ObjectEnabled=true
+   ObjectRunlevels=graphical-multiuser console-multiuser
+   ObjectOptions=SERVICE
+
+ObjectID=slim
+   ObjectDescription=slim display manager
+   ObjectStartCommand=/usr/bin/slim
+   ObjectStopCommand=PID
+   ObjectStartPriority=5
+   ObjectStopPriority=5
+   ObjectEnabled=true
+   ObjectRunlevels=console-multiuser
+   ObjectOptions=FORK
+
+ObjectID=killall5_soft
+   ObjectDescription=Terminating all processes
+   ObjectStopCommand=killall5 -15 && sleep 5
+   ObjectStartPriority=0
+   ObjectStopPriority=6
+   ObjectEnabled=true
+   ObjectOptions=HALTONLY RAWDESCRIPTION
+
+ObjectID=killall5
+   ObjectDescription=Killing all processes
+   ObjectStopCommand=killall5 -9 && sleep 5
+   ObjectStartPriority=0
+   ObjectStopPriority=7
+   ObjectEnabled=true
+   ObjectOptions=HALTONLY RAWDESCRIPTION
+EOF
+cat << 'EOF' >> "$path_newroot"/home/user/.xinitrc
+exec mate-session
+EOF
+;;
+    2) cat << 'EOF' >> "$path_newroot"/etc/epoch/epoch.conf
+# https://universe2.us/epochconfig.html
+
+Hostname=FILE /etc/hostname
+DefaultRunlevel=graphical-multiuser
+DisableCAD=false
+EnableLogging=true
+BlankLogOnBoot=true
+
+ObjectID=mounting
+   ObjectDescription=Mounting /etc/fstab partitions
+   ObjectStartCommand=mount -a
+   ObjectStopCommand=NONE
+   ObjectStartPriority=1
+   ObjectStopPriority=0
+   ObjectEnabled=true
+   ObjectRunlevels=graphical-multiuser console-multiuser
+   ObjectOptions=RAWDESCRIPTION
+
+ObjectID=clear_tmp
+   ObjectDescription=Clearing /tmp and /run
+   ObjectStartCommand=rm -rvf /tmp/* &>/dev/null && rm -rvf /run/* &>/dev/null
+   ObjectStopCommand=NULL
+   ObjectStartPriority=2
+   ObjectStopPriority=0
+   ObjectEnabled=true
+   ObjectRunlevels=graphical-multiuser console-multiuser
+   ObjectOptions=RAWDESCRIPTION
+
+ObjectID=xbps_reconf
+   ObjectDescription=Running first boot configuration (if needed)
+   ObjectStartCommand=gloire-first-boot
+   ObjectStopCommand=NONE
+   ObjectStartPriority=3
+   ObjectStopPriority=0
+   ObjectEnabled=true
+   ObjectRunlevels=graphical-multiuser console-multiuser
+   ObjectOptions=RAWDESCRIPTION
+
+ObjectID=powerd
+   ObjectDescription=power management daemon
+   ObjectStartCommand=/usr/bin/powerd
+   ObjectStopCommand=PID
+   ObjectStartPriority=4
+   ObjectStopPriority=4
+   ObjectEnabled=true
+   ObjectRunlevels=graphical-multiuser console-multiuser
+   ObjectOptions=SERVICE
+
+ObjectID=slim
+   ObjectDescription=slim display manager
+   ObjectStartCommand=/usr/bin/slim
+   ObjectStopCommand=PID
+   ObjectStartPriority=5
+   ObjectStopPriority=5
+   ObjectEnabled=true
+   ObjectRunlevels=console-multiuser
+   ObjectOptions=FORK
+
+ObjectID=killall5_soft
+   ObjectDescription=Terminating all processes
+   ObjectStopCommand=killall5 -15 && sleep 5
+   ObjectStartPriority=0
+   ObjectStopPriority=6
+   ObjectEnabled=true
+   ObjectOptions=HALTONLY RAWDESCRIPTION
+
+ObjectID=killall5
+   ObjectDescription=Killing all processes
+   ObjectStopCommand=killall5 -9 && sleep 5
+   ObjectStartPriority=0
+   ObjectStopPriority=7
+   ObjectEnabled=true
+   ObjectOptions=HALTONLY RAWDESCRIPTION
+EOF
+cat << 'EOF' >> "$path_newroot"/home/user/.xinitrc
+exec jwm
+EOF
+;;
+esac
+
+# Install hostname
 echo $hostname > "$path_newroot"/etc/hostname
 
 # Install the bootloader's files.
+# Limine requires the files to be of the same installation as the install
+# command, otherwise you get size mismatches, so we will use the system's
+# limine files.
 cat << 'EOF' > "$path_newroot"/boot/limine.conf
 timeout: 5
 
-${KERNEL_PATH}=boot():/boot/ironclad
+${KERNEL_PATH}=boot():/ironclad
 ${PROTOCOL}=limine
 
-/Gloire - Live TTY only
+/Gloire
     protocol: ${PROTOCOL}
     path: ${KERNEL_PATH}
     cmdline: init=/bin/env rootuuid=@ROOTUUID@ initargs="runlevel=console-multiuser /sbin/init"
 
 /Advanced options for Gloire
-    //Gloire - Live TTY Debug (noaslr)
+    //Gloire - Debug (noaslr)
         protocol: ${PROTOCOL}
         path: ${KERNEL_PATH}
-        cmdline: init=/bin/env root=@ROOTUUID@ initargs="runlevel=console-multiuser /sbin/init" noaslr
+        cmdline: init=/bin/env rootuuid=@ROOTUUID@ initargs="runlevel=console-multiuser /sbin/init" noaslr
 
     //Gloire - Live Emergency shell (noaslr)
         protocol: ${PROTOCOL}
@@ -214,13 +379,12 @@ ${PROTOCOL}=limine
         cmdline: init=/bin/gcon root=@ROOTUUID@ noaslr
 EOF
 sed -i "s/@ROOTUUID@/${root_uuid}/g" "$path_newroot"/boot/limine.conf
-
 mkdir -pv "$path_newroot"/boot/limine
 mkdir -pv "$path_newroot"/boot/EFI/BOOT
-cp "$path_newroot"/usr/share/limine/BOOTX64.EFI "$path_newroot"/boot/EFI/BOOT/
-cp "$path_newroot"/usr/share/limine/BOOTIA32.EFI "$path_newroot"/boot/EFI/BOOT/
-cp "$path_newroot"/usr/share/limine/limine-bios.sys "$path_newroot"/boot/limine/
-cp "$path_newroot"/usr/share/limine/limine-bios-cd.bin "$path_newroot"/boot/limine/
+cp /usr/share/limine/BOOTX64.EFI "$path_newroot"/boot/EFI/BOOT/
+cp /usr/share/limine/BOOTIA32.EFI "$path_newroot"/boot/EFI/BOOT/
+cp /usr/share/limine/limine-bios.sys "$path_newroot"/boot/limine/
+cp /usr/share/limine/limine-bios-cd.bin "$path_newroot"/boot/limine/
 cp "$path_newroot"/usr/share/ironclad/ironclad "$path_newroot"/boot/
 
 # Cleanup after moving files over.

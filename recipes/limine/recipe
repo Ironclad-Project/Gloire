@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=12.11.1
+version=12.11.2
 revision=1
 tarball_url="https://github.com/Limine-Bootloader/Limine/releases/download/v${version}/limine-${version}.tar.gz"
-tarball_blake2b="20958ddd1b0235065b219141ee42091aa55d6b3b5545f747d59e438411a7b4613a88fdfa13120bdbda9870477db5e67329cde37633e7a630368e2f8d3978230e"
+tarball_blake2b="7276db0e79e95a3853d0486c0cdc7d068cc972b5e26435aaae255fa8f32015001c8bb7f14e1aadf9e52fe95956c43fb64e3ec280b25954bb57cb2179631c4db6"
 imagedeps="build-essential mtools nasm llvm lld clang"
 hostdeps="gcc pkg-config"
 deps="core-libs"

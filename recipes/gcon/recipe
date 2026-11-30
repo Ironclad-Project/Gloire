@@ -2,9 +2,9 @@
 
 skip_pkg_check=yes
 version=0.0git
-revision=18
+revision=19
 git_url="https://codeberg.org/Ironclad/gcon.git"
-commit=478d3286e4c75d6c3031512766fbb8cf3df83fbc
+commit=85de7dcb52bc77de9c033dcf85fa5697b7a95a35
 hostdeps="gcc pkg-config"
 deps="core-libs"
 

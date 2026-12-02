@@ -1,9 +1,9 @@
 #! /bin/sh
 
 version=2.44
-revision=8
+revision=9
 git_url="https://codeberg.org/Ironclad/glibc.git"
-commit=0412ff28a847e2656424fa977511e24838dc7f2f
+commit=a49401ae4537e9e033e39b6eadeb0b61e39eb97e
 hostdeps="bootstrap-gcc pkg-config"
 
 prepare() {

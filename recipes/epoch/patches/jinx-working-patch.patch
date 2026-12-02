@@ -12,7 +12,7 @@ index 7a6fdfd..1b8588b 100755
  
  if [ "$LDFLAGS" = "" ]; then
 diff --git epoch-clean/src/actions.c epoch-workdir/src/actions.c
-index 92c56e2..8f664c3 100644
+index 92c56e2..34269ba 100644
 --- epoch-clean/src/actions.c
 +++ epoch-workdir/src/actions.c
 @@ -10,6 +10,7 @@
@@ -95,7 +95,7 @@ index 92c56e2..8f664c3 100644
  
  	/*pivot_root now.*/
 -	if (syscall(SYS_pivot_root, NewRoot, OldRootDir) != 0)
-+	long ret = syscall(SYS_pivot_root, NewRoot, strlen(NewRoot), OldRootDir, strlen(OldRootDir));
++	int ret = chroot(NewRoot);
 +	if (ret != 0)
  	{
  		SpitError("Failed to pivot_root()!");

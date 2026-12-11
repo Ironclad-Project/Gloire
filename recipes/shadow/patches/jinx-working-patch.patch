@@ -1,0 +1,510 @@
+diff --git shadow-clean/lib/Makefile.am shadow-workdir/lib/Makefile.am
+index 49d3af4..1154a12 100644
+--- shadow-clean/lib/Makefile.am
++++ shadow-workdir/lib/Makefile.am
+@@ -87,8 +87,6 @@ libshadow_la_SOURCES = \
+ 	fs/mkstemp/fmkomstemp.h \
+ 	fs/mkstemp/mkomstemp.c \
+ 	fs/mkstemp/mkomstemp.h \
+-	fs/open/open.c \
+-	fs/open/open.h \
+ 	fs/readlink/areadlink.c \
+ 	fs/readlink/areadlink.h \
+ 	fs/readlink/readlinknul.c \
+diff --git shadow-clean/lib/Makefile.in shadow-workdir/lib/Makefile.in
+index 96da79f..3ecc3ee 100644
+--- shadow-clean/lib/Makefile.in
++++ shadow-workdir/lib/Makefile.in
+@@ -138,8 +138,8 @@ am__libshadow_la_SOURCES_DIST = addgrps.c adds.c adds.h age.c \
+ 	fields.c fields.h find_new_gid.c find_new_uid.c \
+ 	find_new_sub_gids.c find_new_sub_uids.c \
+ 	fs/mkstemp/fmkomstemp.c fs/mkstemp/fmkomstemp.h \
+-	fs/mkstemp/mkomstemp.c fs/mkstemp/mkomstemp.h fs/open/open.c \
+-	fs/open/open.h fs/readlink/areadlink.c fs/readlink/areadlink.h \
++	fs/mkstemp/mkomstemp.c fs/mkstemp/mkomstemp.h \
++	fs/readlink/areadlink.c fs/readlink/areadlink.h \
+ 	fs/readlink/readlinknul.c fs/readlink/readlinknul.h get_pid.c \
+ 	getdef.c getdef.h getgr_nam_gid.c getrange.c gettime.c \
+ 	groupio.c groupmem.c groupio.h hushed.c idmapping.h \
+@@ -239,7 +239,6 @@ am_libshadow_la_OBJECTS = libshadow_la-addgrps.lo libshadow_la-adds.lo \
+ 	libshadow_la-find_new_sub_uids.lo \
+ 	fs/mkstemp/libshadow_la-fmkomstemp.lo \
+ 	fs/mkstemp/libshadow_la-mkomstemp.lo \
+-	fs/open/libshadow_la-open.lo \
+ 	fs/readlink/libshadow_la-areadlink.lo \
+ 	fs/readlink/libshadow_la-readlinknul.lo \
+ 	libshadow_la-get_pid.lo libshadow_la-getdef.lo \
+@@ -331,7 +330,7 @@ libshadow_la_OBJECTS = $(am_libshadow_la_OBJECTS)
+ AM_V_lt = $(am__v_lt_@AM_V@)
+ am__v_lt_ = $(am__v_lt_@AM_DEFAULT_V@)
+ am__v_lt_0 = --silent
+-am__v_lt_1 = 
++am__v_lt_1 =
+ libshadow_la_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
+ 	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(libshadow_la_CFLAGS) \
+ 	$(CFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
+@@ -342,11 +341,11 @@ am__v_P_1 = :
+ AM_V_GEN = $(am__v_GEN_@AM_V@)
+ am__v_GEN_ = $(am__v_GEN_@AM_DEFAULT_V@)
+ am__v_GEN_0 = @echo "  GEN     " $@;
+-am__v_GEN_1 = 
++am__v_GEN_1 =
+ AM_V_at = $(am__v_at_@AM_V@)
+ am__v_at_ = $(am__v_at_@AM_DEFAULT_V@)
+ am__v_at_0 = @
+-am__v_at_1 = 
++am__v_at_1 =
+ DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)
+ depcomp = $(SHELL) $(top_srcdir)/build-aux/depcomp
+ am__maybe_remake_depfiles = depfiles
+@@ -459,7 +458,6 @@ am__depfiles_remade = ./$(DEPDIR)/libshadow_la-addgrps.Plo \
+ 	atoi/strtoi/$(DEPDIR)/libshadow_la-strtou_noneg.Plo \
+ 	fs/mkstemp/$(DEPDIR)/libshadow_la-fmkomstemp.Plo \
+ 	fs/mkstemp/$(DEPDIR)/libshadow_la-mkomstemp.Plo \
+-	fs/open/$(DEPDIR)/libshadow_la-open.Plo \
+ 	fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo \
+ 	fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo \
+ 	io/$(DEPDIR)/libshadow_la-fprintf.Plo \
+@@ -526,7 +524,7 @@ LTCOMPILE = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
+ AM_V_CC = $(am__v_CC_@AM_V@)
+ am__v_CC_ = $(am__v_CC_@AM_DEFAULT_V@)
+ am__v_CC_0 = @echo "  CC      " $@;
+-am__v_CC_1 = 
++am__v_CC_1 =
+ CCLD = $(CC)
+ LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
+ 	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
+@@ -534,7 +532,7 @@ LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
+ AM_V_CCLD = $(am__v_CCLD_@AM_V@)
+ am__v_CCLD_ = $(am__v_CCLD_@AM_DEFAULT_V@)
+ am__v_CCLD_0 = @echo "  CCLD    " $@;
+-am__v_CCLD_1 = 
++am__v_CCLD_1 =
+ SOURCES = $(libshadow_la_SOURCES)
+ DIST_SOURCES = $(am__libshadow_la_SOURCES_DIST)
+ am__can_run_installinfo = \
+@@ -581,7 +579,7 @@ CPPFLAGS = @CPPFLAGS@
+ CSCOPE = @CSCOPE@
+ CTAGS = @CTAGS@
+ CYGPATH_W = @CYGPATH_W@
+-DEFS = 
++DEFS =
+ DEPDIR = @DEPDIR@
+ DLLTOOL = @DLLTOOL@
+ DSYMUTIL = @DSYMUTIL@
+@@ -741,7 +739,7 @@ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+ AUTOMAKE_OPTIONS = 1.0 foreign
+ noinst_LTLIBRARIES = libshadow.la
+-@USE_PAM_FALSE@LIBCRYPT_PAM = 
++@USE_PAM_FALSE@LIBCRYPT_PAM =
+ @USE_PAM_TRUE@LIBCRYPT_PAM = $(LIBCRYPT)
+ AM_CPPFLAGS = -I$(top_srcdir)/lib -I$(top_srcdir) $(ECONF_CPPFLAGS)
+ libshadow_la_CPPFLAGS = $(ECONF_CPPFLAGS) $(am__append_1) \
+@@ -763,8 +761,8 @@ libshadow_la_SOURCES = addgrps.c adds.c adds.h age.c agetpass.c \
+ 	fields.c fields.h find_new_gid.c find_new_uid.c \
+ 	find_new_sub_gids.c find_new_sub_uids.c \
+ 	fs/mkstemp/fmkomstemp.c fs/mkstemp/fmkomstemp.h \
+-	fs/mkstemp/mkomstemp.c fs/mkstemp/mkomstemp.h fs/open/open.c \
+-	fs/open/open.h fs/readlink/areadlink.c fs/readlink/areadlink.h \
++	fs/mkstemp/mkomstemp.c fs/mkstemp/mkomstemp.h \
++	fs/readlink/areadlink.c fs/readlink/areadlink.h \
+ 	fs/readlink/readlinknul.c fs/readlink/readlinknul.h get_pid.c \
+ 	getdef.c getdef.h getgr_nam_gid.c getrange.c gettime.c \
+ 	groupio.c groupmem.c groupio.h hushed.c idmapping.h \
+@@ -936,8 +934,6 @@ fs/open/$(am__dirstamp):
+ fs/open/$(DEPDIR)/$(am__dirstamp):
+ 	@$(MKDIR_P) fs/open/$(DEPDIR)
+ 	@: >>fs/open/$(DEPDIR)/$(am__dirstamp)
+-fs/open/libshadow_la-open.lo: fs/open/$(am__dirstamp) \
+-	fs/open/$(DEPDIR)/$(am__dirstamp)
+ fs/readlink/$(am__dirstamp):
+ 	@$(MKDIR_P) fs/readlink
+ 	@: >>fs/readlink/$(am__dirstamp)
+@@ -1204,7 +1200,7 @@ time/$(DEPDIR)/$(am__dirstamp):
+ time/libshadow_la-day_to_str.lo: time/$(am__dirstamp) \
+ 	time/$(DEPDIR)/$(am__dirstamp)
+ 
+-libshadow.la: $(libshadow_la_OBJECTS) $(libshadow_la_DEPENDENCIES) $(EXTRA_libshadow_la_DEPENDENCIES) 
++libshadow.la: $(libshadow_la_OBJECTS) $(libshadow_la_DEPENDENCIES) $(EXTRA_libshadow_la_DEPENDENCIES)
+ 	$(AM_V_CCLD)$(libshadow_la_LINK)  $(libshadow_la_OBJECTS) $(libshadow_la_LIBADD) $(LIBS)
+ 
+ mostlyclean-compile:
+@@ -1376,7 +1372,6 @@ distclean-compile:
+ @AMDEP_TRUE@@am__include@ @am__quote@atoi/strtoi/$(DEPDIR)/libshadow_la-strtou_noneg.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@fs/mkstemp/$(DEPDIR)/libshadow_la-fmkomstemp.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@fs/mkstemp/$(DEPDIR)/libshadow_la-mkomstemp.Plo@am__quote@ # am--include-marker
+-@AMDEP_TRUE@@am__include@ @am__quote@fs/open/$(DEPDIR)/libshadow_la-open.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@io/$(DEPDIR)/libshadow_la-fprintf.Plo@am__quote@ # am--include-marker
+@@ -1737,13 +1732,6 @@ fs/mkstemp/libshadow_la-mkomstemp.lo: fs/mkstemp/mkomstemp.c
+ @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+ @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o fs/mkstemp/libshadow_la-mkomstemp.lo `test -f 'fs/mkstemp/mkomstemp.c' || echo '$(srcdir)/'`fs/mkstemp/mkomstemp.c
+ 
+-fs/open/libshadow_la-open.lo: fs/open/open.c
+-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT fs/open/libshadow_la-open.lo -MD -MP -MF fs/open/$(DEPDIR)/libshadow_la-open.Tpo -c -o fs/open/libshadow_la-open.lo `test -f 'fs/open/open.c' || echo '$(srcdir)/'`fs/open/open.c
+-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) fs/open/$(DEPDIR)/libshadow_la-open.Tpo fs/open/$(DEPDIR)/libshadow_la-open.Plo
+-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='fs/open/open.c' object='fs/open/libshadow_la-open.lo' libtool=yes @AMDEPBACKSLASH@
+-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o fs/open/libshadow_la-open.lo `test -f 'fs/open/open.c' || echo '$(srcdir)/'`fs/open/open.c
+-
+ fs/readlink/libshadow_la-areadlink.lo: fs/readlink/areadlink.c
+ @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT fs/readlink/libshadow_la-areadlink.lo -MD -MP -MF fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Tpo -c -o fs/readlink/libshadow_la-areadlink.lo `test -f 'fs/readlink/areadlink.c' || echo '$(srcdir)/'`fs/readlink/areadlink.c
+ @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Tpo fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo
+@@ -2948,7 +2936,6 @@ distclean: distclean-am
+ 	-rm -f atoi/strtoi/$(DEPDIR)/libshadow_la-strtou_noneg.Plo
+ 	-rm -f fs/mkstemp/$(DEPDIR)/libshadow_la-fmkomstemp.Plo
+ 	-rm -f fs/mkstemp/$(DEPDIR)/libshadow_la-mkomstemp.Plo
+-	-rm -f fs/open/$(DEPDIR)/libshadow_la-open.Plo
+ 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo
+ 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo
+ 	-rm -f io/$(DEPDIR)/libshadow_la-fprintf.Plo
+@@ -3159,7 +3146,6 @@ maintainer-clean: maintainer-clean-am
+ 	-rm -f atoi/strtoi/$(DEPDIR)/libshadow_la-strtou_noneg.Plo
+ 	-rm -f fs/mkstemp/$(DEPDIR)/libshadow_la-fmkomstemp.Plo
+ 	-rm -f fs/mkstemp/$(DEPDIR)/libshadow_la-mkomstemp.Plo
+-	-rm -f fs/open/$(DEPDIR)/libshadow_la-open.Plo
+ 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo
+ 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo
+ 	-rm -f io/$(DEPDIR)/libshadow_la-fprintf.Plo
+diff --git shadow-clean/lib/fs/open/open.c shadow-clean/lib/fs/open/open.c
+deleted file mode 100644
+index e38eefc..0000000
+--- shadow-clean/lib/fs/open/open.c
++++ /dev/null
+@@ -1,48 +0,0 @@
+-// SPDX-FileCopyrightText: 2026, Serge Hallyn <serge@hallyn.com>
+-// SPDX-FileCopyrightText: 2026, Alejandro Colomar <alx@kernel.org>
+-// SPDX-License-Identifier: BSD-3-Clause
+-
+-
+-#include "config.h"
+-
+-#include "fs/open/open.h"
+-
+-#include <fcntl.h>
+-#include <linux/openat2.h>
+-#include <stddef.h>
+-#include <sys/syscall.h>
+-#include <unistd.h>
+-
+-
+-
+-// openat2(2)
+-#define my_openat2(d, p, h)  my_openat2__(d, p, h, sizeof(struct open_how))
+-
+-
+-static int my_openat2__(int dirfd, const char *path, struct open_how *how,
+-    size_t size);
+-
+-
+-/*
+- * openat(2), but ensuring that there are no bind mounts or symlinks
+- * redirecting the path walk.
+- * The arguments are the same as for openat(2).
+- */
+-int
+-samedev_openat(int dirfd, const char *path, int flags)
+-{
+-	struct open_how  how = {
+-		.flags   = flags,
+-		.resolve = RESOLVE_NO_XDEV | RESOLVE_NO_SYMLINKS |
+-			RESOLVE_NO_MAGICLINKS,
+-	};
+-
+-	return my_openat2(dirfd, path, &how);
+-}
+-
+-
+-static int
+-my_openat2__(int dirfd, const char *path, struct open_how *how, size_t size)
+-{
+-	return syscall(SYS_openat2, dirfd, path, how, size);
+-}
+diff --git shadow-clean/lib/fs/open/open.h shadow-clean/lib/fs/open/open.h
+deleted file mode 100644
+index e9e556d..0000000
+--- shadow-clean/lib/fs/open/open.h
++++ /dev/null
+@@ -1,16 +0,0 @@
+-// SPDX-FileCopyrightText: 2026, Serge Hallyn <serge@hallyn.com>
+-// SPDX-FileCopyrightText: 2026, Alejandro Colomar <alx@kernel.org>
+-// SPDX-License-Identifier: BSD-3-Clause
+-
+-
+-#ifndef SHADOW_INCLUDE_LIB_FS_OPEN_OPEN_H_
+-#define SHADOW_INCLUDE_LIB_FS_OPEN_OPEN_H_
+-
+-
+-#include "config.h"
+-
+-
+-extern int samedev_openat(int dirfd, const char *path, int flags);
+-
+-
+-#endif  // include guard
+diff --git shadow-clean/lib/idmapping.c shadow-workdir/lib/idmapping.c
+index ae9011f..ad399b3 100644
+--- shadow-clean/lib/idmapping.c
++++ shadow-workdir/lib/idmapping.c
+@@ -23,7 +23,6 @@
+ #include "alloc/malloc.h"
+ #include "atoi/a2i.h"
+ #include "attr.h"
+-#include "fs/open/open.h"
+ #include "idmapping.h"
+ #include "io/fprintf.h"
+ #include "prototypes.h"
+@@ -196,7 +195,7 @@ void write_mapping(int proc_dir_fd, int ranges, const struct map_range *mappings
+ 	}
+ 
+ 	/* Write the mapping to the mapping file */
+-	fd = samedev_openat(proc_dir_fd, map_file, O_WRONLY);
++	fd = openat(proc_dir_fd, map_file, O_WRONLY);
+ 	if (fd < 0) {
+ 		fprinte(log_get_logfd(), _("%s: open of %s failed"),
+ 			log_get_progname(), map_file);
+diff --git shadow-workdir/lib/idmapping.c.orig shadow-workdir/lib/idmapping.c.orig
+new file mode 100644
+index 0000000..ae9011f
+--- /dev/null
++++ shadow-workdir/lib/idmapping.c.orig
+@@ -0,0 +1,216 @@
++/*
++ * SPDX-FileCopyrightText: 2013 Eric Biederman
++ *
++ * SPDX-License-Identifier: BSD-3-Clause
++ */
++
++#include "config.h"
++#include <sys/types.h>
++#include <sys/stat.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <stdlib.h>
++#include <stdio.h>
++#include <strings.h>
++#if __has_include(<sys/capability.h>)
++# include <sys/capability.h>
++#endif
++#if __has_include(<sys/prctl.h>)
++# include <sys/prctl.h>
++#endif
++
++#include "alloc/calloc.h"
++#include "alloc/malloc.h"
++#include "atoi/a2i.h"
++#include "attr.h"
++#include "fs/open/open.h"
++#include "idmapping.h"
++#include "io/fprintf.h"
++#include "prototypes.h"
++#include "shadowlog.h"
++#include "sizeof.h"
++#include "string/sprintf/seprintf.h"
++#include "string/strcmp/streq.h"
++
++
++struct map_range *
++get_map_ranges(int ranges, int argc, char **argv)
++{
++	struct map_range  *mappings, *m;
++
++	if (ranges < 0 || argc < 0) {
++		fprintf(log_get_logfd(), "%s: error calculating number of arguments\n", log_get_progname());
++		return NULL;
++	}
++
++	if (ranges * 3 != argc) {
++		fprintf(log_get_logfd(), "%s: ranges: %u is wrong for argc: %d\n", log_get_progname(), ranges, argc);
++		return NULL;
++	}
++
++	mappings = calloc_T(ranges, struct map_range);
++	if (!mappings) {
++		fprintf(log_get_logfd(), _( "%s: Memory allocation failure\n"),
++			log_get_progname());
++		return NULL;
++	}
++
++	/* Gather up the ranges from the command line */
++	m = mappings;
++	for (int i = 0; i < ranges * 3; i+=3, m++) {
++		if (a2ul(&m->upper, argv[i + 0], NULL, 0, 0, UINT_MAX - 1) == -1) {
++			if (errno == ERANGE)
++				fprintf(log_get_logfd(), _( "%s: subuid overflow detected.\n"), log_get_progname());
++			free(mappings);
++			return NULL;
++		}
++		if (a2ul(&m->lower, argv[i + 1], NULL, 0, 0, UINT_MAX - 1) == -1) {
++			if (errno == ERANGE)
++				fprintf(log_get_logfd(), _( "%s: subuid overflow detected.\n"), log_get_progname());
++			free(mappings);
++			return NULL;
++		}
++		if (a2ul(&m->count, argv[i + 2], NULL, 0, 1, UINT_MAX - MAX(m->lower, m->upper)) == -1) {
++			if (errno == ERANGE)
++				fprintf(log_get_logfd(), _( "%s: subuid overflow detected.\n"), log_get_progname());
++			free(mappings);
++			return NULL;
++		}
++	}
++	return mappings;
++}
++
++/* Number of ascii digits needed to print any unsigned long in decimal.
++ * There are approximately 10 bits for every 3 decimal digits.
++ * So from bits to digits the formula is roundup((Number of bits)/10) * 3.
++ * For common sizes of integers this works out to:
++ *  2bytes -->  6 ascii estimate  -> 65536  (5 real)
++ *  4bytes --> 12 ascii estimated -> 4294967296 (10 real)
++ *  8bytes --> 21 ascii estimated -> 18446744073709551616 (20 real)
++ * 16bytes --> 39 ascii estimated -> 340282366920938463463374607431768211456 (39 real)
++ */
++#define ULONG_DIGITS (((WIDTHOF(unsigned long) + 9)/10)*3)
++
++#if __has_include(<sys/capability.h>)
++static inline bool maps_lower_root(int cap, int ranges, const struct map_range *mappings)
++{
++	int idx;
++	const struct map_range *mapping;
++
++	if (cap != CAP_SETUID)
++		return false;
++
++	mapping = mappings;
++	for (idx = 0; idx < ranges; idx++, mapping++) {
++		if (mapping->lower == 0)
++			return true;
++	}
++
++	return false;
++}
++#endif
++
++/*
++ * The ruid refers to the caller's uid and is used to reset the effective uid
++ * back to the callers real uid.
++ * This clutch mainly exists for setuid-based new{g,u}idmap binaries that are
++ * called in contexts where all capabilities other than the necessary
++ * CAP_SET{G,U}ID capabilities are dropped. Since the kernel will require
++ * assurance that the caller holds CAP_SYS_ADMIN over the target user namespace
++ * the only way it can confirm is in this case is if the effective uid is
++ * equivalent to the uid owning the target user namespace.
++ * Note, we only support this when a) new{g,u}idmap is not called by root and
++ * b) if the caller's uid and the uid retrieved via system appropriate means
++ * (shadow file or other) are identical. Specifically, this does not support
++ * when the root user calls the new{g,u}idmap binary for an unprivileged user.
++ * If this is wanted: use file capabilities!
++ */
++void write_mapping(int proc_dir_fd, int ranges, const struct map_range *mappings,
++	const char *map_file, MAYBE_UNUSED uid_t ruid)
++{
++	int idx;
++	const struct map_range *mapping;
++	size_t bufsize;
++	char *buf, *pos, *end;
++	int fd;
++
++#if __has_include(<sys/capability.h>)
++	int cap;
++	struct __user_cap_header_struct hdr = {_LINUX_CAPABILITY_VERSION_3, 0};
++	struct __user_cap_data_struct data[2] = {{0}};
++
++	if (streq(map_file, "uid_map")) {
++		cap = CAP_SETUID;
++	} else if (streq(map_file, "gid_map")) {
++		cap = CAP_SETGID;
++	} else {
++		fprintf(log_get_logfd(), _("%s: Invalid map file %s specified\n"), log_get_progname(), map_file);
++		exit(EXIT_FAILURE);
++	}
++
++	/* Align setuid- and fscaps-based new{g,u}idmap behavior. */
++	if (geteuid() == 0 && geteuid() != ruid) {
++		if (prctl(PR_SET_KEEPCAPS, 1L) == -1) {
++			fprintf(log_get_logfd(), _("%s: Could not prctl(PR_SET_KEEPCAPS)\n"), log_get_progname());
++			exit(EXIT_FAILURE);
++		}
++
++		if (seteuid(ruid) < 0) {
++			fprintf(log_get_logfd(), _("%s: Could not seteuid to %d\n"), log_get_progname(), ruid);
++			exit(EXIT_FAILURE);
++		}
++	}
++
++	/* Lockdown new{g,u}idmap by dropping all unneeded capabilities. */
++	bzero(data, sizeof(data));
++	data[0].effective = CAP_TO_MASK(cap);
++	/*
++	 * When uid 0 from the ancestor userns is supposed to be mapped into
++	 * the child userns we need to retain CAP_SETFCAP.
++	 */
++	if (maps_lower_root(cap, ranges, mappings))
++		data[0].effective |= CAP_TO_MASK(CAP_SETFCAP);
++	data[0].permitted = data[0].effective;
++	if (capset(&hdr, data) < 0) {
++		fprintf(log_get_logfd(), _("%s: Could not set caps\n"), log_get_progname());
++		exit(EXIT_FAILURE);
++	}
++#endif
++
++	bufsize = (ULONG_DIGITS + 1) * 3 * ranges + 1;
++	pos = buf = xmalloc_T(bufsize, char);
++	end = buf + bufsize;
++
++	/* Build the mapping command */
++	mapping = mappings;
++	for (idx = 0; idx < ranges; idx++, mapping++) {
++		/* Append this range to the string that will be written */
++		pos = seprintf(pos, end, "%lu %lu %lu\n",
++		                 mapping->upper,
++		                 mapping->lower,
++		                 mapping->count);
++	}
++	if (pos == end || pos == NULL) {
++		fprintf(log_get_logfd(), _("%s: seprintf failed!\n"), log_get_progname());
++		exit(EXIT_FAILURE);
++	}
++
++	/* Write the mapping to the mapping file */
++	fd = samedev_openat(proc_dir_fd, map_file, O_WRONLY);
++	if (fd < 0) {
++		fprinte(log_get_logfd(), _("%s: open of %s failed"),
++			log_get_progname(), map_file);
++		exit(EXIT_FAILURE);
++	}
++	if (write_full(fd, buf, pos - buf) == -1) {
++		fprinte(log_get_logfd(), _("%s: write to %s failed"),
++			log_get_progname(), map_file);
++		exit(EXIT_FAILURE);
++	}
++	if (close(fd) != 0 && errno != EINTR) {
++		fprinte(log_get_logfd(), _("%s: closing %s failed"),
++			log_get_progname(), map_file);
++		exit(EXIT_FAILURE);
++	}
++	free(buf);
++}
+diff --git shadow-clean/src/newgidmap.c shadow-workdir/src/newgidmap.c
+index 80b32c0..5c92115 100644
+--- shadow-clean/src/newgidmap.c
++++ shadow-workdir/src/newgidmap.c
+@@ -16,7 +16,6 @@
+ 
+ #include "defines.h"
+ #include "getdef.h"
+-#include "fs/open/open.h"
+ #include "idmapping.h"
+ #include "io/fprintf.h"
+ #include "prototypes.h"
+@@ -94,7 +93,7 @@ static void write_setgroups(int proc_dir_fd, bool allow_setgroups)
+ 	if (allow_setgroups)
+ 		return;
+ 
+-	setgroups_fd = samedev_openat(proc_dir_fd, "setgroups", O_RDWR|O_CLOEXEC);
++	setgroups_fd = openat(proc_dir_fd, "setgroups", O_RDWR|O_CLOEXEC);
+ 	if (setgroups_fd < 0) {
+ 		/*
+ 		 * If it's an ENOENT then we are on too old a kernel for the setgroups

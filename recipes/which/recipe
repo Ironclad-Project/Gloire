@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=2.25
-revision=4
+version=2.26
+revision=1
 tarball_url="https://ftp.gnu.org/gnu/which/which-${version}.tar.gz"
-tarball_blake2b="9c9b0e197e0f35845fee8a050aeccb3407ea27f82955be028ee3f148d74bf5d2c844814657ccf16adf03176f94b40bb4ae8817f27ffc7b2196b8d2e1e77f82c8"
+tarball_blake2b="278a15215064d63b5363001090cf1145369c8cecd436e7253c492924ea23f5b053222c9647b096d5ed62cd7437497c9d5440d1dc95315039fb2613e1a595af15"
 hostdeps="gcc pkg-config"
 deps="core-libs texinfo"
 

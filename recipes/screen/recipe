@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=5.0.2
-revision=4
+version=5.0.3
+revision=1
 tarball_url="https://ftp.gnu.org/gnu/screen/screen-${version}.tar.gz"
-tarball_blake2b="b9a5b90e84f5a2ae50dcc245686f57b654eef84b9f8580e3c36d21e337cb6c4690060e1b4ce11ae6804709aa2083c13c954b931f1e87d2835647539d75e89d64"
+tarball_blake2b="38327f12cc2b786c8a37cd7d3ae210deb79c96ebea450810a127a7830d31b54cf0f8c35d5a9ac50c58f076aa60e9fcfc0aa618e5a4a92792aed45a37613cd22d"
 hostdeps="gcc pkg-config"
 deps="core-libs ncurses texinfo"
 conf_files="/etc/screenrc"

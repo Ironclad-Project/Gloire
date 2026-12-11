@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=1.12.4
+version=1.12.5
 revision=1
 tarball_url="https://www.gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-${version}.tar.gz"
-tarball_blake2b="9bda6697c0705e2aca193179e4f43f87b1a6c35572445b7d7283bef5451d7fdf59417a51906c6032d89edb01d238f573f5a0f42984bd9ef3dab5ea7cba249aa9"
+tarball_blake2b="926b71e9aee468c432448d5cf33fd1495ed0deeac99a1ef34fc09f10cb2f8dd55f15d086aabc31440d34ab1b99efb6deeddd5e2e91358add42e7dbb0ffe2c3c8"
 imagedeps="build-essential"
 hostdeps="gcc pkg-config"
 deps="core-libs libgpg-error texinfo"

@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=5.8.4
+version=5.8.5
 revision=1
 tarball_url="https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz"
-tarball_blake2b="917cd5c0b8bf296d15b6d868a6be3910f73e06f96eb2e17a2064902c3635268a4b0aca9f8c617a402cffc10e06e4e12d998bacf8db81f084cf62e46f3485fb51"
+tarball_blake2b="2ae4b36687b4294b7798ee81b0043be843bfaba86c449c21ea3d054960650b47ee59fcae43ddb3ca1ab5111336a5b1ac25624940edbf4417a6029a78b7724336"
 hostdeps="gcc pkg-config"
 deps="core-libs"
 

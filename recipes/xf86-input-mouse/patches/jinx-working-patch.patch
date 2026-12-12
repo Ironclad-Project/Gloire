@@ -1,8 +1,8 @@
 diff --git xf86-input-mouse-clean/configure xf86-input-mouse-workdir/configure
-index 70f3013..458bec4 100755
+index 7ba7cf5..9bec136 100755
 --- xf86-input-mouse-clean/configure
 +++ xf86-input-mouse-workdir/configure
-@@ -19591,7 +19591,7 @@ inputdir=${moduledir}/input
+@@ -20821,7 +20821,7 @@ inputdir=${moduledir}/input
  
  # X Server SDK location is required to install xf86-mouse-properties.h
  # This location is also relayed in the xorg-mouse.pc file
@@ -11,7 +11,7 @@ index 70f3013..458bec4 100755
  
  # Workaround overriding sdkdir to be able to create a tarball when user has no
  # write permission in sdkdir. See DISTCHECK_CONFIGURE_FLAGS in Makefile.am
-@@ -19619,6 +19619,9 @@ case $host_os in
+@@ -20849,6 +20849,9 @@ case $host_os in
    gnu*)
      OS_MOUSE_NAME=hurd
      ;;
@@ -23,10 +23,10 @@ index 70f3013..458bec4 100755
  
 diff --git xf86-input-mouse-workdir/src/ironclad_mouse.c xf86-input-mouse-workdir/src/ironclad_mouse.c
 new file mode 100644
-index 0000000..f982f8c
+index 0000000..637e96e
 --- /dev/null
 +++ xf86-input-mouse-workdir/src/ironclad_mouse.c
-@@ -0,0 +1,122 @@
+@@ -0,0 +1,162 @@
 +#ifdef HAVE_XORG_CONFIG_H
 +#include <xorg-config.h>
 +#endif
@@ -51,7 +51,11 @@ index 0000000..f982f8c
 +
 +#include <sys/stat.h>
 +
-+struct ironclad_mouse_data {
++
++#define USB_DEV "/dev/usbmouse1"
++#define PS2_DEV "/dev/ps2mouse"
++
++struct ironclad_ps2_mouse_data {
 +   int  x_variation;
 +   int  y_variation;
 +   int  z_variation;
@@ -62,11 +66,42 @@ index 0000000..f982f8c
 +   bool is_5th;
 +};
 +
-+static void ironcladReadInput(InputInfoPtr pInfo) {
++static void ironcladPS2ReadInput(InputInfoPtr pInfo) {
 +    MouseDevPtr mouse = pInfo->private;
-+    struct ironclad_mouse_data packet;
++    struct ironclad_ps2_mouse_data packet;
 +
-+    if (read(pInfo->fd, &packet, sizeof(struct ironclad_mouse_data))) {
++    if (read(pInfo->fd, &packet, sizeof(struct ironclad_ps2_mouse_data))) {
++        int b = mouse->lastButtons;
++        b &= ~0x7;
++
++        b |= packet.is_right  ? 0b00001 : 0;
++        b |= packet.is_middle ? 0b00010 : 0;
++        b |= packet.is_left   ? 0b00100 : 0;
++        b |= packet.is_4th    ? 0b01000 : 0;
++        b |= packet.is_5th    ? 0b10000 : 0;
++        mouse->PostEvent(pInfo, b, packet.x_variation, packet.y_variation, packet.z_variation, 0);
++    }
++}
++
++struct ironclad_usb_mouse_data {
++   int  x_variation;
++   int  y_variation;
++   int  z_variation;
++   bool is_left;
++   bool is_right;
++   bool is_middle;
++   bool is_4th;
++   bool is_5th;
++   bool is_absolute;
++   uint32_t x_absolute;
++   uint32_t y_absolute;
++};
++
++static void ironcladUSBReadInput(InputInfoPtr pInfo) {
++    MouseDevPtr mouse = pInfo->private;
++    struct ironclad_usb_mouse_data packet;
++
++    if (read(pInfo->fd, &packet, sizeof(struct ironclad_usb_mouse_data))) {
 +        int b = mouse->lastButtons;
 +        b &= ~0x7;
 +
@@ -95,12 +130,17 @@ index 0000000..f982f8c
 +    }
 +
 +    mouse->CommonOptions(pInfo);
-+    pInfo->read_input = ironcladReadInput;
++
++    char *dev = xf86SetStrOption(pInfo->options, "Device", NULL);
++    if (!strncmp(dev, USB_DEV, strlen(USB_DEV) - 1)) {
++        pInfo->read_input = ironcladUSBReadInput;
++    } else {
++        pInfo->read_input = ironcladPS2ReadInput;
++    }
++    free(dev);
++
 +    return true;
 +}
-+
-+#define USB_DEV "/dev/usbmouse1"
-+#define PS2_DEV "/dev/ps2mouse"
 +
 +static const char *getdevice(InputInfoPtr pInfo, const char *proto, int flag) {
 +    struct stat buf;

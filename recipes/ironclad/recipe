@@ -2,9 +2,9 @@
 
 skip_pkg_check=yes
 version=0.0git
-revision=76
+revision=77
 git_url="https://codeberg.org/Ironclad/Ironclad.git"
-commit=1750e0cec12d34551b7f234e433a51ece976964f
+commit=425e3d037218e0f0af86897b184a44c0ee410d9e
 source_imagedeps="autoconf automake pkg-config"
 imagedeps="gprbuild"
 hostdeps="gcc pkg-config"

@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=1.5.4
+version=1.5.5
 revision=1
 tarball_url="https://downloads.videolan.org/pub/videolan/dav1d/${version}/dav1d-${version}.tar.xz"
-tarball_blake2b="52db76db6c498301c0ff0fd1c28aeb9820e303846b5c6243c1dd8c8f9f0e0d1de1194cd618015e3ecf7f717ec1b901bc548d1103dc0c49203f2ef207ee867ed5"
+tarball_blake2b="8f5c4ba949d71b1b73e4c2e7b51c332c3bf5ffed9cbeb198dfa949c8cbcdc173dbfdb2ee141f29823ef8f8eba244c23a90c5c73e82962cc2cd65856942df0ccb"
 imagedeps="nasm"
 hostdeps="gcc pkg-config"
 deps="core-libs"

@@ -1,10 +1,10 @@
 #! /bin/sh
 
 repology_id=libsoup
-version=3.8.1
+version=3.8.2
 revision=1
 tarball_url="https://download.gnome.org/sources/libsoup/3.8/libsoup-${version}.tar.xz"
-tarball_blake2b="ea8343de2620885f5d978cfcd61b0fc1edeb4f02113b8ec92164b541ccc04afcc99cd536cd98b9ebc7e8f89802993b16a9d33b6c74213f15ee4a5e9f0390fb9e"
+tarball_blake2b="7673c1752d7471c9cf19b17c36ade064f1ccc95d400e4e3fba8f1336dbfa5b368bac8c8f8a8d3263c4c85defb3f3247310ba954a36bb2079e8c639443e14b2e4"
 imagedeps="libglib2.0-dev-bin"
 hostdeps="gcc pkg-config"
 deps="core-libs brotli glib-networking glib2 libnghttp2 libpsl sqlite zlib"

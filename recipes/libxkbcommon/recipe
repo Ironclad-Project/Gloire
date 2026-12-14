@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=1.13.2
-revision=5
+version=1.13.3
+revision=1
 git_url="https://github.com/xkbcommon/libxkbcommon.git"
-commit=d1442aaa6b635551182e83c3b55037f4c118c962
+commit=0d62b9dd1598fae61c7432501ee038446a4f9cf8
 hostdeps="gcc pkg-config"
 deps="core-libs libxcb libxml2 xkeyboard-config"
 

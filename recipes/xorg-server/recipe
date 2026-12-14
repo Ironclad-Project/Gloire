@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=21.1.25
+version=21.1.26
 revision=1
 tarball_url="https://www.x.org/archive/individual/xserver/xorg-server-${version}.tar.xz"
-tarball_blake2b="5f557d291eb020d913671f6713835e29e0cb66377c77fb1197605fba655d7d6077ecd498635d4c93c6481559243d4e6a9573af341ba27b04b483dc2807d03607"
+tarball_blake2b="4b8b9effdc4d2da0cf55dea9e33f062dbf3bd157344a5902a658a2ac8e6474c61010cebbaed448d13a3436a2c3c0664111399ca4246a2499813954056bb38553"
 hostdeps="gcc pkg-config"
 deps="core-libs xorg-proto libxfont2 libxcvt libxau libxdmcp nettle pixman xorg-xkbcomp xkeyboard-config"
 builddeps="xorg-util-macros xtrans xcb-proto libxcb xcb-util libxkbfile libxshmfence"

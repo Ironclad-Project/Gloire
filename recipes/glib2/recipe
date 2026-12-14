@@ -1,10 +1,10 @@
 #! /bin/sh
 
 repology_id=glib
-version=2.90.1
+version=2.90.2
 revision=1
 tarball_url="https://download.gnome.org/sources/glib/2.90/glib-${version}.tar.xz"
-tarball_blake2b="97858d88b5dfb0f6d081b59dec5e6e3c96680fc72d53d3389f07cc36c8c18a2b5b9ac7af943db8294376be496932f5fe75e42f0f4747c2cd88056ba505dba073"
+tarball_blake2b="2dd4677c7855fdd4849ab4eb686fedaccc6620f76b11095cd07247ac30a99e54cb7fc2ace61b960206ed68f46ff447eceb30c6f6c373d85795973fdaa3924f6b"
 imagedeps="python3-docutils"
 hostdeps="gcc pkg-config"
 deps="core-libs pcre2 libffi zlib"

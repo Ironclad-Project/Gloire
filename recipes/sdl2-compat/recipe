@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=2.32.74
-revision=2
+version=2.32.76
+revision=1
 tarball_url="https://github.com/libsdl-org/sdl2-compat/releases/download/release-${version}/sdl2-compat-${version}.tar.gz"
-tarball_blake2b="7f55c53faf7dfcf2d89eb84f53e8b50940394f4156213fe74bbbee0e1ae2372d694e7c61664f21c1dc03842b4cacf54946ee63822f69de768848b627982453b2"
+tarball_blake2b="d1aee2419376a99d66740173c102ef8d95e1d0bd76e7c770925b3196c431dc37968ce241410721bff2d384aff3c61d90be62f43d59e09add4c5af83c716fe760"
 hostdeps="gcc pkg-config"
 deps="core-libs sdl3"
 

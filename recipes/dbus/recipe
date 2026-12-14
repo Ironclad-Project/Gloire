@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=1.16.2
-revision=7
+version=1.16.6
+revision=1
 tarball_url="https://dbus.freedesktop.org/releases/dbus/dbus-${version}.tar.xz"
-tarball_blake2b="ddca8abdd5df70b24d51293a262cda3f9e69681b31ae8bb560a6286ca6f2dc0c420dc5322a61bb142a77b2b5f86bdafcc6bf84b0d78af9610af7a78763b8b8fb"
+tarball_blake2b="bbc00453f7f31603096ad6ab69cb51ca4bd9a4edf7a9b0bc4d58012e04345e98fedf9f794e2e57f19095fdbc5501cf12d23a3400d60c8aa0eca6f5dadb8798fd"
 hostdeps="gcc pkg-config"
 deps="core-libs libexpat"
 

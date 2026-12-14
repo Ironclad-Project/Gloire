@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=3.4.20
-revision=2
+version=3.4.22
+revision=1
 tarball_url="https://github.com/libsdl-org/SDL/releases/download/release-${version}/SDL3-${version}.tar.gz"
-tarball_blake2b="b1ab897c59f99baff6c732ebdbe93e902b6bd79ec9e37c2720229b87d836b0c60b822264a11ffb287ce16744da6b14017a65b661d0c0a69d8877cb9726e22725"
+tarball_blake2b="cec3943e6507024f0a9df94f45a7a91769d7125e09bcced4af18930672f74f5264e1be10ca8d25d2fa594d155386a43a0014902b7668eb2f1a51aa78c7acd811"
 hostdeps="gcc pkg-config"
 deps="core-libs libx11 libxext libxcursor libxi libxfixes libxrandr libxscrnsaver libxtst mesa oss dbus fribidi"
 

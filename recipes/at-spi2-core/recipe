@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=2.62.1
-revision=2
+version=2.62.2
+revision=1
 tarball_url="https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-${version}.tar.xz"
-tarball_blake2b="abf3eb9265efe8e893e8badf4e66c21a072ed0e7b0991e14fcf7a980796f1e0eb2139ae88ab53a14b39257e5d14efe92eada9eceffd42eea03c0a6c9001b9ad0"
+tarball_blake2b="434a1daa1f0f90423d1e824bb45c83ef05cf19f056fb30d45b286a46782589982a98c3b659c53a0869d62d8675537219ad737a22708177b89e212cddcbd97fae"
 imagedeps="libglib2.0-dev-bin"
 hostdeps="gcc pkg-config"
 deps="core-libs dbus glib2 gsettings-desktop-schemas libx11 libxi libxtst"

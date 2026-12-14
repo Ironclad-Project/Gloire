@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=2.8
-revision=4
+version=2.9
+revision=1
 tarball_url="https://ftp.gnu.org/gnu/gsl/gsl-${version}.tar.gz"
-tarball_blake2b="bce739c61c599b1d5893c338ffbb08a5bf5ccfda943a3de9e0dc18f54291398d5941d217712898e81d61408401c8fcf3fdc1519623966b79b48adc47159b6ccb"
+tarball_blake2b="0bcf117b8e2f8364f8ca7ee46dc8b0b17a66bd2c46ed8fc3d8e5089da492a25b9301592304a429e0c7b0e78fc6217c4ab0cacdae08456aa09f687608b4a081e4"
 hostdeps="gcc pkg-config"
 deps="core-libs texinfo"
 

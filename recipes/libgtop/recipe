@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=2.41.4
+version=2.41.5
 revision=1
 tarball_url="https://download.gnome.org/sources/libgtop/2.41/libgtop-${version}.tar.xz"
-tarball_blake2b="4121d13dcde9a688c829d4fe08f30030906ed2f2deac4f71bede7d8752d18bed97506551b12acf50889b4bbbe3d92a2881ca2fd0099dd8611f754df1113e8d76"
+tarball_blake2b="69411db784521fdb55679ece1a7f17332ebf6a9d4edc90130a55232550fd32287f8582b3d1bc440f959126003cdd616919eea37c1f837e4aa0ff2eae68cc920c"
 hostdeps="gcc pkg-config"
 deps="core-libs glib2 libxau texinfo"
 

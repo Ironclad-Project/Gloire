@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=0.84.1
-revision=12
+version=0.84.3
+revision=1
 tarball_url="https://gitlab.gnome.org/api/v4/projects/1893/packages/generic/vte/${version}/vte-${version}.tar.xz"
-tarball_blake2b="4bc482451287faa5194edaee72004d10ec441ed750491b475a6b5b99e5328946d3eee96a992ec33b4b90bda31fe0fac81d8d0f2a7c33c1a7ff2a0030d2e9913c"
+tarball_blake2b="90a5798f81611df1d69e68ad167ca95b0e2a8d21c27ccf04c35981a155376455c197d853ae91aeb16597c0372ec9a98b04c6d0211e4d3d437bd5b3f77cca4abd"
 imagedeps="libglib2.0-dev-bin libglib2.0-bin"
 hostdeps="gcc pkg-config"
 deps="core-libs at-spi2-core cairo fribidi gdk-pixbuf glib2 gnutls gtk3 icu lz4 pango pcre2 simdutf"

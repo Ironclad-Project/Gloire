@@ -2,10 +2,10 @@
 
 repology_srcname=python
 _major_version=3.14
-version=${_major_version}.10
+version=${_major_version}.11
 revision=1
 tarball_url="https://www.python.org/ftp/python/${version}/Python-${version}.tar.xz"
-tarball_blake2b="520434d4a1ab0d33ce0a7c5ae207fb0b9861b18c560501175c369c2696cde9d916938f432306c50ca0570cc397ee3e60af44574a170b27d507e03c5c11130d7f"
+tarball_blake2b="62fcda8af066bc08380691d4bbc86b5699f5de857f3eabd7f2133afd0ff615d2aed925793aba11100f8871c30a96601378eabf88079a42497b844254cf95c10f"
 hostdeps="gcc pkg-config"
 deps="core-libs bzip2 xz zlib zstd openssl ncurses readline gdbm libexpat libffi sqlite e2fsprogs"
 

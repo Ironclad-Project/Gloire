@@ -2,9 +2,9 @@
 
 skip_pkg_check=yes
 version=0.0git
-revision=26
+revision=27
 git_url="https://codeberg.org/Ironclad/util-ironclad.git"
-commit=4a80eca6aa478543275536d4d2bac50d401fa550
+commit=92f45c131d0d1da152acbc224082e6e09eb8b203
 hostdeps="gcc pkg-config"
 deps="core-libs"
 

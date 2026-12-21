@@ -271,6 +271,8 @@ Be aware networking interfaces are blocked by default, check the command
 Check other differences between a Linux and Gloire system at
 <https://codeberg.org/Ironclad/Gloire/wiki/Differences-with-GNU-Linux>.
 
+'gloire-install' is provided for installing a final Gloire system.
+
 Thanks in advance, and [1;34mhave a nice time around[0m!
 EOF
 "

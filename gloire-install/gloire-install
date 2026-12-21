@@ -65,6 +65,21 @@ fi
 option_desktop=$(cat $dialog_out)
 rm $dialog_out
 
+curr_target=$(uname -m)
+dialog_out=$(mktemp)
+if ! dialog --clear \
+    --backtitle "gloire-install" \
+    --title "Target architecture" \
+    --radiolist "Which architecture would you like to be targetted?" 0 0 0 \
+    1 "x86_64" $([ $curr_target == "x86_64" ] && echo on || echo off) \
+    2 "riscv64" $([ $curr_target == "riscv64" ] && echo on || echo off) 2> $dialog_out
+then
+    clear
+    exit
+fi
+option_target=$(cat $dialog_out)
+rm $dialog_out
+
 if ! dialog --clear \
     --backtitle "gloire-install" \
     --title "Confirm actions" \
@@ -103,10 +118,15 @@ mkdir -p "$path_newroot/boot"
 mount "/dev/$esp_partition" "$path_newroot/boot"
 
 # Install in the root system and other package options.
-yes | xbps-install -R https://gloire-repo.ironclad-os.org/xbps-pkgs/x86_64 -Syu base -r "$path_newroot"
+final_repo=""
+case $option_target in
+   1) final_repo="https://gloire-repo.ironclad-os.org/xbps-pkgs/x86_64" ;;
+   2) final_repo="https://gloire-repo.ironclad-os.org/xbps-pkgs/riscv64" ;;
+esac
+yes | xbps-install -R "$final_repo" -Syu base -r "$path_newroot"
 case $option_desktop in
-    2) xbps-install -R https://gloire-repo.ironclad-os.org/xbps-pkgs/x86_64 -Syu xorg-server xf86-input-keyboard xf86-input-mouse xf86-video-fbdev xorg-xinit mate -r "$path_newroot" ;;
-    3) xbps-install -R https://gloire-repo.ironclad-os.org/xbps-pkgs/x86_64 -Syu xorg-server xf86-input-keyboard xf86-input-mouse xf86-video-fbdev xorg-xinit jwm -r "$path_newroot" ;;
+    2) yes | xbps-install -R "$final_repo" -Syu xorg-server xf86-input-keyboard xf86-input-mouse xf86-video-fbdev xorg-xinit mate -r "$path_newroot" ;;
+    3) yes | xbps-install -R "$final_repo" -Syu xorg-server xf86-input-keyboard xf86-input-mouse xf86-video-fbdev xorg-xinit jwm -r "$path_newroot" ;;
     *) ;;
 esac
 
@@ -351,10 +371,17 @@ EOF
 sed -i "s/@ROOTUUID@/${root_uuid}/g" "$path_newroot"/boot/limine.conf
 mkdir -pv "$path_newroot"/boot/limine
 mkdir -pv "$path_newroot"/boot/EFI/BOOT
-cp /usr/share/limine/BOOTX64.EFI "$path_newroot"/boot/EFI/BOOT/
-cp /usr/share/limine/BOOTIA32.EFI "$path_newroot"/boot/EFI/BOOT/
-cp /usr/share/limine/limine-bios.sys "$path_newroot"/boot/limine/
-cp /usr/share/limine/limine-bios-cd.bin "$path_newroot"/boot/limine/
+case $option_target in
+   1)
+      cp /usr/share/limine/BOOTX64.EFI "$path_newroot"/boot/EFI/BOOT/
+      cp /usr/share/limine/BOOTIA32.EFI "$path_newroot"/boot/EFI/BOOT/
+      cp /usr/share/limine/limine-bios.sys "$path_newroot"/boot/limine/
+      cp /usr/share/limine/limine-bios-cd.bin "$path_newroot"/boot/limine/
+      ;;
+   2)
+      cp /usr/share/limine/BOOTRISCV64.EFI "$path_newroot"/boot/EFI/BOOT/
+      ;;
+esac
 cp "$path_newroot"/usr/share/ironclad/ironclad "$path_newroot"/boot/
 
 # Cleanup after moving files over.

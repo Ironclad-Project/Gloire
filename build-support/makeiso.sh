@@ -45,7 +45,16 @@ if ! [ -f .jinx-parameters ]; then
     "${source_dir}"/jinx init "${source_dir}" ARCH="${ARCH}"
 fi
 
-"${source_dir}"/jinx update -b base $PKGS_TO_INSTALL
+# jinx download doesnt support globbing so we need to manually expand it.
+if [[ "$PKGS_TO_INSTALL" =~ "\*" ]]; then
+    PKGS_TO_INSTALL=$(ls "${source_dir}"/recipes)
+fi
+
+# Downloading certain packages can fail, like when having a newer version
+# locally than the remote, so we have to go one by one and build if not found.
+for pack in "base $PKGS_TO_INSTALL"; do
+    "${source_dir}"/jinx download $pack || "${source_dir}"/jinx update -b $pack
+done
 
 as_root "${source_dir}"/jinx install "sysroot" base $PKGS_TO_INSTALL
 

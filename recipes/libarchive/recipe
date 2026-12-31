@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=3.8.11
-revision=2
+version=3.8.12
+revision=1
 tarball_url="https://github.com/libarchive/libarchive/releases/download/v${version}/libarchive-${version}.tar.gz"
-tarball_blake2b="d82f5925a1c6d044ed1dd0e400f35596f16c63c45dc0d7bf1b084bd16f17abbf29f90e309996fc7a6eabe03799dcf9ca877303ee29cdb5c67336a0415391a5bb"
+tarball_blake2b="fe845ef751168f0802e0e01c8d2aff5bf884380dc295250211bbd58e6f23cdf614fc1bbc73949d5c56b0aedcdcd720bc97ca9d7bedc608e958f322145bec1ee9"
 hostdeps="gcc pkg-config"
 deps="core-libs bzip2 libxml2 lz4 openssl xz zlib zstd"
 

@@ -1,10 +1,10 @@
 #! /bin/sh
 
 repology_id="fast-float"
-version=9.0.0
+version=9.0.2
 revision=1
 git_url="https://github.com/fastfloat/fast_float.git"
-commit=7b546290044a3ad1f44ca7a36f42356048cc4f57
+commit=59cafef0c72a1d341484d89675eb97ef39efb370
 hostdeps="gcc pkg-config"
 deps="core-libs"
 

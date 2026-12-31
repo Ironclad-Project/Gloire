@@ -125,8 +125,8 @@ case $option_target in
 esac
 yes | xbps-install -R "$final_repo" -Syu base -r "$path_newroot"
 case $option_desktop in
-    2) yes | xbps-install -R "$final_repo" -Syu xorg-server xf86-input-keyboard xf86-input-mouse xf86-video-fbdev xorg-xinit mate -r "$path_newroot" ;;
-    3) yes | xbps-install -R "$final_repo" -Syu xorg-server xf86-input-keyboard xf86-input-mouse xf86-video-fbdev xorg-xinit jwm -r "$path_newroot" ;;
+    2) yes | xbps-install -R "$final_repo" -Syu xorg-server xf86-input-keyboard xf86-input-mouse xf86-video-fbdev xorg-xinit mate slim ttf-dejavu -r "$path_newroot" ;;
+    3) yes | xbps-install -R "$final_repo" -Syu xorg-server xf86-input-keyboard xf86-input-mouse xf86-video-fbdev xorg-xinit jwm slim ttf-dejavu -r "$path_newroot" ;;
     *) ;;
 esac
 
@@ -238,6 +238,16 @@ ObjectID=powerd
    ObjectRunlevels=graphical-multiuser console-multiuser
    ObjectOptions=SERVICE
 
+ObjectID=gcon
+   ObjectDescription=gcon
+   ObjectStartCommand=/usr/bin/gcon
+   ObjectStopCommand=PID
+   ObjectStartPriority=5
+   ObjectStopPriority=5
+   ObjectEnabled=true
+   ObjectRunlevels=console-multiuser
+   ObjectOptions=FORK
+
 ObjectID=slim
    ObjectDescription=slim display manager
    ObjectStartCommand=/usr/bin/slim
@@ -245,7 +255,7 @@ ObjectID=slim
    ObjectStartPriority=5
    ObjectStopPriority=5
    ObjectEnabled=true
-   ObjectRunlevels=console-multiuser
+   ObjectRunlevels=graphical-multiuser
    ObjectOptions=FORK
 
 ObjectID=killall5_soft
@@ -265,10 +275,12 @@ ObjectID=killall5
    ObjectOptions=HALTONLY RAWDESCRIPTION
 EOF
 cat << 'EOF' >> "$path_newroot"/home/user/.xinitrc
-exec mate-session
+export NO_AT_BRIDGE=1
+exec dbus-run-session mate-session
 EOF
+chmod +x "$path_newroot"/home/user/.xinitrc
 ;;
-    2) cat << 'EOF' >> "$path_newroot"/etc/epoch/epoch.conf
+    3) cat << 'EOF' >> "$path_newroot"/etc/epoch/epoch.conf
 # https://universe2.us/epochconfig.html
 
 Hostname=FILE /etc/hostname
@@ -307,6 +319,16 @@ ObjectID=powerd
    ObjectRunlevels=graphical-multiuser console-multiuser
    ObjectOptions=SERVICE
 
+ObjectID=gcon
+   ObjectDescription=gcon
+   ObjectStartCommand=/usr/bin/gcon
+   ObjectStopCommand=PID
+   ObjectStartPriority=5
+   ObjectStopPriority=5
+   ObjectEnabled=true
+   ObjectRunlevels=console-multiuser
+   ObjectOptions=FORK
+
 ObjectID=slim
    ObjectDescription=slim display manager
    ObjectStartCommand=/usr/bin/slim
@@ -314,7 +336,7 @@ ObjectID=slim
    ObjectStartPriority=5
    ObjectStopPriority=5
    ObjectEnabled=true
-   ObjectRunlevels=console-multiuser
+   ObjectRunlevels=graphical-multiuser
    ObjectOptions=FORK
 
 ObjectID=killall5_soft
@@ -336,6 +358,7 @@ EOF
 cat << 'EOF' >> "$path_newroot"/home/user/.xinitrc
 exec jwm
 EOF
+chmod +x "$path_newroot"/home/user/.xinitrc
 ;;
 esac
 
@@ -346,6 +369,11 @@ echo $hostname > "$path_newroot"/etc/hostname
 # Limine requires the files to be of the same installation as the install
 # command, otherwise you get size mismatches, so we will use the system's
 # limine files.
+case $option_desktop in
+    1) runlevel=console-multiuser ;;
+    2 | 3) runlevel=graphical-multiuser ;;
+esac
+
 cat << 'EOF' > "$path_newroot"/boot/limine.conf
 timeout: 5
 
@@ -355,13 +383,13 @@ ${PROTOCOL}=limine
 /Gloire
     protocol: ${PROTOCOL}
     path: ${KERNEL_PATH}
-    cmdline: init=/bin/env rootuuid=@ROOTUUID@ initargs="runlevel=console-multiuser /sbin/init"
+    cmdline: init=/bin/env rootuuid=@ROOTUUID@ initargs="runlevel=@RUNLEVEL@ /sbin/init"
 
 /Advanced options for Gloire
     //Gloire - Debug (noaslr)
         protocol: ${PROTOCOL}
         path: ${KERNEL_PATH}
-        cmdline: init=/bin/env rootuuid=@ROOTUUID@ initargs="runlevel=console-multiuser /sbin/init" noaslr
+        cmdline: init=/bin/env rootuuid=@ROOTUUID@ initargs="runlevel=@RUNLEVEL@ /sbin/init" noaslr
 
     //Gloire - Live Emergency shell (noaslr)
         protocol: ${PROTOCOL}
@@ -369,6 +397,7 @@ ${PROTOCOL}=limine
         cmdline: init=/bin/gcon root=@ROOTUUID@ noaslr
 EOF
 sed -i "s/@ROOTUUID@/${root_uuid}/g" "$path_newroot"/boot/limine.conf
+sed -i "s/@RUNLEVEL@/${runlevel}/g" "$path_newroot"/boot/limine.conf
 mkdir -pv "$path_newroot"/boot/limine
 mkdir -pv "$path_newroot"/boot/EFI/BOOT
 case $option_target in

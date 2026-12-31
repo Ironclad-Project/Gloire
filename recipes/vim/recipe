@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=9.2.1172
+version=9.2.1646
 revision=1
 git_url="https://github.com/vim/vim.git"
-commit=b2b47bdf9401c865780dd4c47b1dbafb0463c75a
+commit=ec5e63b5bf34027c4c0db3d3006d56c9734685d5
 hostdeps="gcc pkg-config"
 deps="core-libs ncurses"
 

@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=3.5.2
+version=3.5.3
 revision=1
 tarball_url="https://www.samba.org/ftp/rsync/src/rsync-${version}.tar.gz"
-tarball_blake2b="f869e19d12d2960e670e07558e3e7126728729b3765ba66f645f4434df03af2fca832fb8061055dfc6f5e6d8113fe3296610f218eef620b7a6ac924ff8ba8c4d"
+tarball_blake2b="8315b45d37a8a44478457a3f22258200b40ac78083d4060fb9f389181ec9cedbb5439fdcda2661e9853e67a0e5090d8ffa850a24525dffd46a93ed5610447caa"
 hostdeps="gcc pkg-config"
 deps="core-libs lz4 openssl popt xxhash zlib zstd libidn2"
 

@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=4.20.4
+version=4.20.5
 revision=1
 tarball_url="https://github.com/shadow-maint/shadow/releases/download/${version}/shadow-${version}.tar.gz"
-tarball_blake2b="0cb929a867b760d7b1a19ceb18ed64d4c0f731ed78512306c0c4d2c8e6e1108f67e76d4d500ad51c54284332fa4e2a07740d90bcdc35cb15f1ba7f41e26369ea"
+tarball_blake2b="e3bd0dabf19f81ef36fec33363448e1e493d01a89e6e8bc28eee7271d51e874111809e8b6dd04f80a70fe0ccb41be6d00294a9f8b6b1c75282f50f7dfeb90a40"
 hostdeps="gcc pkg-config"
 deps="core-libs libbsd"
 conf_files="/etc/login.defs"

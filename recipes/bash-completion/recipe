@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=2.18.0
-revision=4
+version=2.19.0
+revision=1
 tarball_url="https://github.com/scop/bash-completion/releases/download/${version}/bash-completion-${version}.tar.xz"
-tarball_blake2b="e1e9db61441ff77cf0799f61408d634dba589347f0a1cb91dcce119bd4c313ee042ef8756a69d057d93672a6518e21fbb6a8ed90935b6f288486fc3522531112"
+tarball_blake2b="ff31ba556a6e7e6ff90c722b1a2d30e81bb3da4493837f02a9fd2033f2529d6d423d381454c17a28ae4a28bffdedf099d7e7aaf31e3eb2f6f22ab55491361c1d"
 hostdeps="gcc pkg-config"
 deps="core-libs"
 

@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=3.2.1
+version=3.2.2
 revision=1
 tarball_url="https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/${version}/libjpeg-turbo-${version}.tar.gz"
-tarball_blake2b="eeae531ca1dd7665f72e97eb77d47f00251e965758cc6808434082b13c9ef193a86de9281a2e1c541339d00a8641d324452a8654c39e10c45530f5ea39175b5c"
+tarball_blake2b="d250ae622e993ba1f07dc573faadc8f9ab5e18efa2ff0c90e9607a277b1c49cf1fd8da99335c9ca741e62c6625a763d6250ee3e5b85362b9baa81a6fd20d7c54"
 imagedeps="nasm"
 hostdeps="gcc pkg-config"
 deps="core-libs zlib"

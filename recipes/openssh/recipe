@@ -1,9 +1,9 @@
 #! /bin/sh
 
-version=10.6p2
+version=10.7p2
 revision=1
 tarball_url="https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-${version}.tar.gz"
-tarball_blake2b="be4ecff2d1b72c7836a7e324b4eb68edcd0bfb4d83b8969fed97ba437c3c72df97c44db0ed9d323677b4bec4681ebcc06935824ce399faa217148bb4b518d739"
+tarball_blake2b="094a113e7951e4801cdca1edcd4d7f9261cd62ce5e8f43d12a1f972f59338ca23dfc408f6024c2de000814d7c5cf0b85382d5eae0aa60710a978f8e7c6a1a4b4"
 hostdeps="gcc pkg-config"
 deps="core-libs zlib openssl"
 conf_files="/etc/ssh/ssh_config /etc/ssh/sshd_config"
